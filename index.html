@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PropsToXML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     MATERIAL DESIGN 3 — DARK THEME TOKENS
+     Seed color: Android Green (#3DDC84)
+     Generated palette per M3 guidelines (color.material.io)
+     ========================================================= */
+  :root {
+    /* --- Color tokens --- */
+    --md-sys-color-primary: #7BDB9F;
+    --md-sys-color-on-primary: #003919;
+    --md-sys-color-primary-container: #00522A;
+    --md-sys-color-on-primary-container: #97F8B9;
+
+    --md-sys-color-secondary: #B6CCB7;
+    --md-sys-color-on-secondary: #223526;
+    --md-sys-color-secondary-container: #384B3B;
+    --md-sys-color-on-secondary-container: #D2E8D3;
+
+    --md-sys-color-tertiary: #A2CED9;
+    --md-sys-color-on-tertiary: #01363F;
+    --md-sys-color-tertiary-container: #214D57;
+    --md-sys-color-on-tertiary-container: #BDEAF5;
+
+    --md-sys-color-error: #FFB4AB;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000A;
+    --md-sys-color-on-error-container: #FFDAD6;
+
+    --md-sys-color-background: #101510;
+    --md-sys-color-on-background: #E0E4DC;
+
+    --md-sys-color-surface: #101510;
+    --md-sys-color-on-surface: #E0E4DC;
+    --md-sys-color-surface-variant: #424940;
+    --md-sys-color-on-surface-variant: #C2C9BD;
+
+    --md-sys-color-surface-container-lowest: #0B100B;
+    --md-sys-color-surface-container-low: #181D18;
+    --md-sys-color-surface-container: #1C211C;
+    --md-sys-color-surface-container-high: #262B26;
+    --md-sys-color-surface-container-highest: #313631;
+
+    --md-sys-color-outline: #8C9388;
+    --md-sys-color-outline-variant: #424940;
+
+    --md-sys-color-inverse-surface: #E0E4DC;
+    --md-sys-color-inverse-on-surface: #2D322D;
+
+    /* --- Shape tokens --- */
+    --md-sys-shape-corner-xs: 4px;
+    --md-sys-shape-corner-sm: 8px;
+    --md-sys-shape-corner-md: 12px;
+    --md-sys-shape-corner-lg: 16px;
+    --md-sys-shape-corner-xl: 28px;
+    --md-sys-shape-corner-full: 9999px;
+
+    /* --- Elevation (surface tint overlay percentages) --- */
+    --md-sys-elevation-1: 0 1px 2px rgba(0,0,0,0.30), 0 1px 3px 1px rgba(0,0,0,0.15);
+    --md-sys-elevation-2: 0 1px 2px rgba(0,0,0,0.30), 0 2px 6px 2px rgba(0,0,0,0.15);
+    --md-sys-elevation-3: 0 1px 3px rgba(0,0,0,0.30), 0 4px 8px 3px rgba(0,0,0,0.15);
+
+    /* --- Motion (M3 standard easing) --- */
+    --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-duration-short: 150ms;
+    --md-sys-motion-duration-medium: 250ms;
+  }
+
+  /* =========================================================
+     RESET + BASE
+     ========================================================= */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* =========================================================
+     M3 TYPOGRAPHY SCALE
+     ========================================================= */
+  .display-small  { font-size: 36px; line-height: 44px; font-weight: 400; letter-spacing: 0; }
+  .headline-large { font-size: 32px; line-height: 40px; font-weight: 400; letter-spacing: 0; }
+  .headline-medium{ font-size: 28px; line-height: 36px; font-weight: 400; letter-spacing: 0; }
+  .title-large    { font-size: 22px; line-height: 28px; font-weight: 400; letter-spacing: 0; }
+  .title-medium   { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0.15px; }
+  .title-small    { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+  .body-large     { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0.5px; }
+  .body-medium    { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0.25px; }
+  .body-small     { font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0.4px; }
+  .label-large    { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.1px; }
+  .label-medium   { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; }
+
+  /* =========================================================
+     M3 TOP APP BAR
+     ========================================================= */
+  .top-app-bar {
+    height: 64px;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;        /* M3 center-aligned top app bar */
+    padding: 0 24px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--md-sys-color-surface-container-high);
+  }
+  .top-app-bar .brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .top-app-bar svg { width: 32px; height: 32px; }
+  .top-app-bar h1 {
+    margin: 0;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     LAYOUT
+     ========================================================= */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+  .stack > * + * { margin-top: 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* =========================================================
+     M3 CARDS (Filled & Outlined)
+     ========================================================= */
+  .card {
+    border-radius: var(--md-sys-shape-corner-md);
+    overflow: hidden;
+  }
+  .card-filled {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+  }
+  .card-outlined {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+  .card-elevated {
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+  .card-content { padding: 16px; }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+  .card-header-title {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .card-header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* =========================================================
+     M3 BUTTONS — Filled, Tonal, Outlined, Text
+     With proper state layers
+     ========================================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-full);
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    pointer-events: none;
+  }
+  .btn:hover::before  { opacity: 0.08; }
+  .btn:focus::before  { opacity: 0.12; }
+  .btn:active::before { opacity: 0.12; }
+
+  .btn-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  .btn-filled:hover { box-shadow: var(--md-sys-elevation-1); }
+
+  .btn-tonal {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .btn-tonal:hover { box-shadow: var(--md-sys-elevation-1); }
+
+  .btn-outlined {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    border: 1px solid var(--md-sys-color-outline);
+  }
+
+  .btn-text {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    padding: 0 12px;
+  }
+
+  .btn-icon-only {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+
+  /* Default icon sizing — applies anywhere a .material-icon is used */
+  .material-icon { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; }
+  .btn .material-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* =========================================================
+     M3 SWITCH (compact, inline with label)
+     ========================================================= */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    opacity: 0; width: 0; height: 0;
+  }
+  .switch-track {
+    position: absolute;
+    inset: 0;
+    background-color: var(--md-sys-color-surface-container-highest);
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-full);
+    cursor: pointer;
+    transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+  .switch-thumb {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 12px;
+    height: 12px;
+    background-color: var(--md-sys-color-outline);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    transition: left var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                width var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                height var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+                background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+  .switch input:checked + .switch-track {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+  }
+  .switch input:checked + .switch-track .switch-thumb {
+    left: 24px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--md-sys-color-on-primary);
+  }
+  .switch input:focus-visible + .switch-track {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+  /* Compact inline switch row: switch sits right next to its label */
+  .switch-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .switch-row-label {
+    color: var(--md-sys-color-on-surface);
+    user-select: none;
+  }
+
+  /* =========================================================
+     M3 TEXT FIELD (filled style for textareas)
+     ========================================================= */
+  .text-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--md-sys-color-surface-container-highest);
+    border-radius: var(--md-sys-shape-corner-xs) var(--md-sys-shape-corner-xs) 0 0;
+    border-bottom: 1px solid var(--md-sys-color-on-surface-variant);
+    flex: 1;
+    transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+  .text-field:focus-within {
+    border-bottom: 2px solid var(--md-sys-color-primary);
+  }
+  .text-field textarea {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: none;
+    padding: 16px;
+    resize: none;
+    font-family: "Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 440px;
+  }
+  .text-field textarea:focus { outline: none; }
+  .text-field textarea::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 0.7;
+  }
+
+  /* =========================================================
+     M3 SNACKBAR — compact single-line status banner
+     ========================================================= */
+  .snackbar {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    padding: 10px 16px;
+    border-radius: var(--md-sys-shape-corner-xs);
+    box-shadow: var(--md-sys-elevation-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    max-height: 56px;
+  }
+  .snackbar.snackbar-error {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+  }
+  .snackbar.snackbar-success {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .snackbar-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;          /* allow text to truncate instead of pushing icon */
+    flex: 1;
+  }
+  .snackbar-message .material-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .snackbar-message span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     M3 CHIP (for entry count)
+     ========================================================= */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: var(--md-sys-shape-corner-sm);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     UTILITIES
+     ========================================================= */
+  /* Compact toolbar: actions on the left, switches on the right */
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .toolbar-options {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  code.inline {
+    font-family: "Roboto Mono", ui-monospace, monospace;
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-primary);
+    padding: 2px 6px;
+    border-radius: var(--md-sys-shape-corner-xs);
+    font-size: 0.9em;
+  }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .footer-note {
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: center;
+    margin: 32px 0 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- M3 Top App Bar -->
+<header class="top-app-bar">
+  <div class="brand">
+    <h1 class="title-large">PropsToXML</h1>
+  </div>
+</header>
+
+<main class="stack">
+
+  <!-- Intro / Description -->
+  <section>
+    <p class="body-medium" style="color: var(--md-sys-color-on-surface-variant); margin: 0 0 8px;">
+      Convert a Java <code class="inline">.properties</code> file into a ready-to-use Android <code class="inline">strings.xml</code> resource.
+    </p>
+  </section>
+
+  <!-- Compact toolbar -->
+  <section class="card card-filled">
+    <div class="card-content">
+      <div class="toolbar-row">
+        <div class="toolbar-actions">
+          <label class="btn btn-tonal" for="fileInput">
+            <svg class="material-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            Upload
+          </label>
+          <input type="file" id="fileInput" accept=".properties,.txt" class="visually-hidden" />
+
+          <button class="btn btn-filled" id="convertBtn">
+            <svg class="material-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            Convert
+          </button>
+
+          <button class="btn btn-text" id="loadSampleBtn">Load sample</button>
+        </div>
+
+        <div class="toolbar-options">
+          <label class="switch-row" for="optDecodeUnicode" title="Convert \uXXXX sequences to actual characters">
+            <span class="switch">
+              <input type="checkbox" id="optDecodeUnicode" checked />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+            <span class="switch-row-label body-medium">Decode Unicode</span>
+          </label>
+          <label class="switch-row" for="optTranslatable" title='Adds translatable="false" to each string'>
+            <span class="switch">
+              <input type="checkbox" id="optTranslatable" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </span>
+            <span class="switch-row-label body-medium">Non-translatable</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editor Grid -->
+  <section class="grid">
+    <!-- Input Panel -->
+    <div class="card card-outlined" style="display:flex; flex-direction:column;">
+      <div class="card-header">
+        <span class="card-header-title title-small">INPUT — .properties</span>
+        <div class="card-header-actions">
+          <button class="btn btn-text" id="clearInputBtn">Clear</button>
+        </div>
+      </div>
+      <div class="text-field">
+        <label class="visually-hidden" for="inputArea">Properties file content</label>
+        <textarea id="inputArea" placeholder="key1 = value1&#10;key2 = value with é unicode escape&#10;# comments start with hash"></textarea>
+      </div>
+    </div>
+
+    <!-- Output Panel -->
+    <div class="card card-outlined" style="display:flex; flex-direction:column;">
+      <div class="card-header">
+        <span class="card-header-title title-small">OUTPUT — strings.xml</span>
+        <div class="card-header-actions">
+          <button class="btn btn-text" id="copyBtn">
+            <svg class="material-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            Copy
+          </button>
+          <button class="btn btn-text" id="downloadBtn">
+            <svg class="material-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+      <div class="text-field">
+        <label class="visually-hidden" for="outputArea">Generated strings.xml</label>
+        <textarea id="outputArea" readonly placeholder="<resources>&#10;    <string name=&quot;key&quot;>value</string>&#10;</resources>"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Snackbar / Status -->
+  <section class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <div class="snackbar-message">
+      <svg class="material-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+      <span class="body-medium" id="statusText">Ready. Upload a file or paste content above.</span>
+    </div>
+    <span class="chip" id="statusChip" hidden></span>
+  </section>
+
+  <!-- Footer note -->
+  <p class="footer-note body-small">
+    Handles <code class="inline">\uXXXX</code> decoding, multi-line values, comments, and escapes <code class="inline">'</code> <code class="inline">"</code> <code class="inline">&amp;</code> <code class="inline">&lt;</code> <code class="inline">&gt;</code> for Android XML.
+  </p>
+</main>
+
+<script>
+  /* =========================================================
+     PROPERTIES → STRINGS.XML CONVERTER
+     ========================================================= */
+  const $ = (id) => document.getElementById(id);
+  const fileInput = $('fileInput');
+  const inputArea = $('inputArea');
+  const outputArea = $('outputArea');
+  const convertBtn = $('convertBtn');
+  const copyBtn = $('copyBtn');
+  const downloadBtn = $('downloadBtn');
+  const clearInputBtn = $('clearInputBtn');
+  const loadSampleBtn = $('loadSampleBtn');
+  const optTranslatable = $('optTranslatable');
+  const optDecodeUnicode = $('optDecodeUnicode');
+  const snackbar = $('snackbar');
+  const statusText = $('statusText');
+  const statusChip = $('statusChip');
+
+  function setStatus(msg, type = 'info', count = '') {
+    snackbar.classList.remove('snackbar-error', 'snackbar-success');
+    if (type === 'error') snackbar.classList.add('snackbar-error');
+    else if (type === 'success') snackbar.classList.add('snackbar-success');
+    statusText.textContent = msg;
+    if (count) {
+      statusChip.textContent = count;
+      statusChip.hidden = false;
+    } else {
+      statusChip.hidden = true;
+    }
+  }
+
+  function reEncodeToUnicodeEscapes(value) {
+    let out = '';
+    for (let i = 0; i < value.length; i++) {
+      const code = value.charCodeAt(i);
+      if (code > 127) {
+        out += '\\u' + code.toString(16).padStart(4, '0');
+      } else {
+        out += value[i];
+      }
+    }
+    return out;
+  }
+
+  function unescapePropertiesString(s) {
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === '\\' && i + 1 < s.length) {
+        const n = s[i + 1];
+        if (n === 'n') { out += '\n'; i++; }
+        else if (n === 't') { out += '\t'; i++; }
+        else if (n === 'r') { out += '\r'; i++; }
+        else if (n === 'f') { out += '\f'; i++; }
+        else if (n === '\\') { out += '\\'; i++; }
+        else if (n === '=') { out += '='; i++; }
+        else if (n === ':') { out += ':'; i++; }
+        else if (n === ' ') { out += ' '; i++; }
+        else if (n === 'u' && i + 5 < s.length) {
+          const hex = s.substr(i + 2, 4);
+          if (/^[0-9a-fA-F]{4}$/.test(hex)) {
+            out += String.fromCharCode(parseInt(hex, 16));
+            i += 5;
+          } else { out += n; i++; }
+        } else { out += n; i++; }
+      } else {
+        out += c;
+      }
+    }
+    return out;
+  }
+
+  function parseProperties(text) {
+    const entries = [];
+    const rawLines = text.replace(/\r\n?/g, '\n').split('\n');
+    const logicalLines = [];
+    let buffer = '';
+    for (let line of rawLines) {
+      const accum = buffer + line;
+      let bsCount = 0;
+      for (let i = accum.length - 1; i >= 0 && accum[i] === '\\'; i--) bsCount++;
+      if (bsCount % 2 === 1) {
+        buffer = accum.slice(0, -1);
+        continue;
+      } else {
+        logicalLines.push(accum);
+        buffer = '';
+      }
+    }
+    if (buffer) logicalLines.push(buffer);
+
+    for (let logical of logicalLines) {
+      const line = logical.replace(/^[ \t\f]+/, '');
+      if (line.length === 0) continue;
+      if (line[0] === '#' || line[0] === '!') continue;
+
+      let sepIdx = -1, sepChar = '';
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (c === '\\') { i++; continue; }
+        if (c === '=' || c === ':') { sepIdx = i; sepChar = c; break; }
+        if (c === ' ' || c === '\t' || c === '\f') { sepIdx = i; sepChar = ' '; break; }
+      }
+
+      let key, valuePart;
+      if (sepIdx === -1) {
+        key = line; valuePart = '';
+      } else {
+        key = line.slice(0, sepIdx);
+        let rest = line.slice(sepIdx + 1);
+        if (sepChar === ' ') {
+          rest = rest.replace(/^[ \t\f]*[=:]?[ \t\f]*/, '');
+        } else {
+          rest = rest.replace(/^[ \t\f]+/, '');
+        }
+        valuePart = rest;
+      }
+      key = unescapePropertiesString(key);
+      let value = unescapePropertiesString(valuePart);
+      entries.push({ key, value });
+    }
+    return entries;
+  }
+
+  function escapeForAndroidXml(value) {
+    let v = value;
+    v = v.replace(/&/g, '&amp;');
+    v = v.replace(/</g, '&lt;');
+    v = v.replace(/>/g, '&gt;');
+    v = v.replace(/'/g, "\\'");
+    v = v.replace(/"/g, '\\"');
+    v = v.replace(/\n/g, '\\n');
+    v = v.replace(/\r/g, '\\r');
+    v = v.replace(/\t/g, '\\t');
+    if (/^\s|\s$/.test(value)) v = '"' + v + '"';
+    return v;
+  }
+
+  const isValidAndroidKey = (k) => /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(k);
+
+  function convert() {
+    const text = inputArea.value;
+    if (!text.trim()) {
+      setStatus('Input is empty.', 'error');
+      outputArea.value = '';
+      return;
+    }
+    try {
+      const entries = parseProperties(text);
+      if (entries.length === 0) {
+        setStatus('No key=value pairs found.', 'error');
+        outputArea.value = '';
+        return;
+      }
+
+      const lines = ['<?xml version="1.0" encoding="utf-8"?>', '<resources>'];
+      let invalidKeys = 0;
+      for (const { key, value } of entries) {
+        const safeKey = key.trim();
+        if (!isValidAndroidKey(safeKey)) invalidKeys++;
+        let v = value;
+        if (!optDecodeUnicode.checked) v = reEncodeToUnicodeEscapes(v);
+        const escVal = escapeForAndroidXml(v);
+        const transAttr = optTranslatable.checked ? ' translatable="false"' : '';
+        lines.push(`    <string name="${safeKey}"${transAttr}>${escVal}</string>`);
+      }
+      lines.push('</resources>');
+      outputArea.value = lines.join('\n');
+
+      let msg = `Converted ${entries.length} entr${entries.length === 1 ? 'y' : 'ies'}.`;
+      if (invalidKeys > 0) msg += ` (${invalidKeys} key${invalidKeys===1?'':'s'} may be invalid Android resource name${invalidKeys===1?'':'s'}.)`;
+      setStatus(msg, invalidKeys > 0 ? 'error' : 'success', `${entries.length} string${entries.length===1?'':'s'}`);
+    } catch (e) {
+      setStatus('Error: ' + e.message, 'error');
+    }
+  }
+
+  /* Event handlers */
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const text = await file.text();
+    inputArea.value = text;
+    setStatus(`Loaded "${file.name}" (${file.size} bytes).`, 'success');
+    convert();
+  });
+
+  convertBtn.addEventListener('click', convert);
+
+  copyBtn.addEventListener('click', async () => {
+    if (!outputArea.value) { setStatus('Nothing to copy.', 'error'); return; }
+    try {
+      await navigator.clipboard.writeText(outputArea.value);
+      setStatus('Copied to clipboard.', 'success');
+    } catch {
+      outputArea.select();
+      document.execCommand('copy');
+      setStatus('Copied to clipboard.', 'success');
+    }
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    if (!outputArea.value) { setStatus('Nothing to download.', 'error'); return; }
+    const blob = new Blob([outputArea.value], { type: 'application/xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'strings.xml';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    setStatus('Downloaded strings.xml', 'success');
+  });
+
+  clearInputBtn.addEventListener('click', () => {
+    inputArea.value = '';
+    outputArea.value = '';
+    fileInput.value = '';
+    setStatus('Cleared.');
+  });
+
+  loadSampleBtn.addEventListener('click', () => {
+    inputArea.value = `# Sample Android consent strings (zh-TW)
+attachment_adding_in_progress = \\u8acb\\u7b49\\u5f85\\u6a94\\u6848\\u4e0a\\u50b3\\u5f8c\\u518d\\u91cd\\u65b0\\u63d0\\u4ea4
+speech_recognition_consent_title = \\u5141\\u8a31 Zoho Projects \\u5b58\\u53d6\\u8a9e\\u97f3\\u8fa8\\u8b58\\u529f\\u80fd\\u3002
+photo_location_consent_title = \\u662f\\u5426\\u986f\\u793a\\u7167\\u7247\\u4f4d\\u7f6e\\uff1f`;
+    convert();
+  });
+
+  let typingTimer;
+  inputArea.addEventListener('input', () => {
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(convert, 300);
+  });
+
+  optDecodeUnicode.addEventListener('change', convert);
+  optTranslatable.addEventListener('change', convert);
+</script>
+</body>
+</html>
